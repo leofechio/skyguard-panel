@@ -1,0 +1,18 @@
+services:
+  backend:
+    build: ./backend
+    container_name: skyguard_backend
+    ports:
+      - "127.0.0.1:8050:8000"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - /root:/host_root:ro
+    environment:
+      - ADMIN_USERNAME=admin
+      - ADMIN_PASSWORD_HASH=b2
+    restart: unless-stopped
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
